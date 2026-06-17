@@ -1,0 +1,77 @@
+# Virtual Environments
+.venv/
+.venv_win/
+venv/
+env/
+env_sanctuary/
+backend/env_sanctuary/
+**/env/
+**/.env/
+**/venv/
+**/.venv/
+**/.venv_win/
+
+# Python Caches & Compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.cover
+*.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.python-version
+*.sqlite3
+db.sqlite3
+
+# Django configuration overrides & media files
+media/
+staticfiles/
+*.pot
+*.mo
+local_settings.py
+.env
+.env.*
+
+# Node / Vite build files & package caches
+node_modules/
+dist/
+dist-ssr/
+build/
+.cache/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Frontend build directories
+frontend/dist/
+frontend/node_modules/
+
+# OS-generated files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Icon?
+
+# Docker
+docker-compose.override.yml
+
+# IDEs / Text Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.vscode
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*

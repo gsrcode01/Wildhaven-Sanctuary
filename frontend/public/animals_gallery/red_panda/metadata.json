@@ -1,0 +1,18 @@
+[
+  {
+    "local_file": "image_1.jpg",
+    "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/618942648/original.jpg",
+    "gbif_occurrence_id": 6170868711,
+    "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "publisher": "Unknown Data Publisher",
+    "rights_holder": "Nikita Tiunov"
+  },
+  {
+    "local_file": "image_2.jpg",
+    "source_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/618942715/original.jpg",
+    "gbif_occurrence_id": 6170868711,
+    "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "publisher": "Unknown Data Publisher",
+    "rights_holder": "Nikita Tiunov"
+  }
+]

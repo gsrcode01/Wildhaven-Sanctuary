@@ -1,0 +1,97 @@
+{
+  "african_lion": [
+    "/animals_gallery/african_lion/image_1.jpg",
+    "/animals_gallery/african_lion/image_2.jpg"
+  ],
+  "asian_elephant": [
+    "/animals_gallery/asian_elephant/image_1.jpg",
+    "/animals_gallery/asian_elephant/image_2.jpg"
+  ],
+  "asiatic_lion": [
+    "/animals_gallery/asiatic_lion/image_1.jpg",
+    "/animals_gallery/asiatic_lion/image_2.jpg"
+  ],
+  "bengal_tiger": [
+    "/animals_gallery/bengal_tiger/image_1.jpg",
+    "/animals_gallery/bengal_tiger/image_2.jpg",
+    "/animals_gallery/bengal_tiger/image_3.png"
+  ],
+  "black_eagle": [
+    "/animals_gallery/black_eagle/image_1.png"
+  ],
+  "fishing_cat": [
+    "/animals_gallery/fishing_cat/image_1.png"
+  ],
+  "gharial": [
+    "/animals_gallery/gharial/image_1.jpg",
+    "/animals_gallery/gharial/image_2.jpg"
+  ],
+  "great_hornbill": [
+    "/animals_gallery/great_hornbill/image_1.png"
+  ],
+  "indian_cobra": [
+    "/animals_gallery/indian_cobra/image_1.jpg",
+    "/animals_gallery/indian_cobra/image_2.jpg"
+  ],
+  "indian_eagle": [
+    "/animals_gallery/indian_eagle/image_1.jpg",
+    "/animals_gallery/indian_eagle/image_2.jpg"
+  ],
+  "indian_elephant": [
+    "/animals_gallery/indian_elephant/image_1.png",
+    "/animals_gallery/indian_elephant/image_2.jpg"
+  ],
+  "indian_leopard": [
+    "/animals_gallery/indian_leopard/image_1.jpg",
+    "/animals_gallery/indian_leopard/image_2.jpg"
+  ],
+  "indian_pangolin": [
+    "/animals_gallery/indian_pangolin/image_1.png"
+  ],
+  "indian_peacock": [
+    "/animals_gallery/indian_peacock/image_1.png"
+  ],
+  "indian_python": [
+    "/animals_gallery/indian_python/image_1.png"
+  ],
+  "indian_rhino": [
+    "/animals_gallery/indian_rhino/image_1.jpg",
+    "/animals_gallery/indian_rhino/image_2.jpg"
+  ],
+  "indian_rhinoceros": [
+    "/animals_gallery/indian_rhinoceros/image_1.jpg",
+    "/animals_gallery/indian_rhinoceros/image_2.jpg"
+  ],
+  "indian_star_tortoise": [
+    "/animals_gallery/indian_star_tortoise/image_1.png"
+  ],
+  "indian_wolf": [
+    "/animals_gallery/indian_wolf/image_1.jpg",
+    "/animals_gallery/indian_wolf/image_2.jpg"
+  ],
+  "king_cobra": [
+    "/animals_gallery/king_cobra/image_1.jpg",
+    "/animals_gallery/king_cobra/image_2.jpg"
+  ],
+  "mugger_crocodile": [
+    "/animals_gallery/mugger_crocodile/image_1.jpg",
+    "/animals_gallery/mugger_crocodile/image_2.jpg"
+  ],
+  "red_panda": [
+    "/animals_gallery/red_panda/image_1.jpg",
+    "/animals_gallery/red_panda/image_2.jpg"
+  ],
+  "sloth_bear": [
+    "/animals_gallery/sloth_bear/image_1.png"
+  ],
+  "snow_leopard": [
+    "/animals_gallery/snow_leopard/image_1.jpg",
+    "/animals_gallery/snow_leopard/image_2.jpg"
+  ],
+  "spotted_deer": [
+    "/animals_gallery/spotted_deer/image_1.png"
+  ],
+  "striped_hyena": [
+    "/animals_gallery/striped_hyena/image_1.png"
+  ]
+}
