@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -42,6 +43,73 @@ const fadeUp = {
   }),
 };
 
+function GalleryCard({ animal, cover, index }) {
+  const cardRef = useRef(null);
+  const x = useMotionValue(0.5);
+  const y = useMotionValue(0.5);
+
+  const rotateX = useTransform(y, [0, 1], [15, -15]);
+  const rotateY = useTransform(x, [0, 1], [-15, 15]);
+  const translateX = useTransform(x, [0, 1], [-6, 6]);
+  const translateY = useTransform(y, [0, 1], [-6, 6]);
+
+  function handleMouseMove(event) {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    x.set((event.clientX - rect.left) / rect.width);
+    y.set((event.clientY - rect.top) / rect.height);
+  }
+
+  function handleMouseLeave() {
+    x.set(0.5);
+    y.set(0.5);
+  }
+
+  return (
+    <div style={{ perspective: 1000 }}>
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        initial={{ opacity: 0, scale: 0.94 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ delay: index * 0.08 }}
+        style={{
+          rotateX,
+          rotateY,
+          x: translateX,
+          y: translateY,
+          transformStyle: "preserve-3d",
+        }}
+        whileHover={{
+          boxShadow: "0 25px 50px rgba(46,125,50,0.15)",
+        }}
+        viewport={{ once: true }}
+        className="overflow-hidden rounded-[2rem] border border-white/50 bg-white/90 shadow-xl cursor-pointer"
+      >
+        <div className="h-56 overflow-hidden">
+          <img
+            src={cover}
+            alt={animal.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="p-5 text-left" style={{ transform: "translateZ(20px)" }}>
+          <p className="text-lg font-semibold text-[#1E4D2B] mb-1">
+            {animal.name}
+          </p>
+          <p className="text-sm text-gray-600 mb-2">
+            {animal.species}
+          </p>
+          <p className="text-xs uppercase tracking-[0.3em] text-[#2E7D32] font-semibold">
+            {animal.habitat}
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen">
@@ -51,12 +119,12 @@ export default function Home() {
       </div>
 
       <section className="relative z-20 -mt-10 sm:-mt-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto rounded-[2rem] bg-white/92 backdrop-blur-md shadow-2xl border border-[#DCEFD9] px-6 py-7 sm:px-10 sm:py-9">
+        <div className="max-w-5xl mx-auto rounded-[2rem] bg-white/90 shadow-2xl border border-white/50 px-6 py-7 sm:px-10 sm:py-9">
           <motion.h1
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.45, duration: 0.7 }}
-            className="text-[#163D19] text-2xl sm:text-4xl font-bold text-center leading-tight"
+            className="text-[#1E4D2B] text-2xl sm:text-4xl font-bold text-center leading-tight"
           >
             Caring for Rescued Wildlife Across Forests, Wetlands and Alpine
             Habitats
@@ -78,14 +146,14 @@ export default function Home() {
           >
             <Link
               to="/animals"
-              className="px-6 py-3 bg-[#1B5E20] text-white font-semibold rounded-full hover:bg-[#2E7D32] transition-colors shadow-lg hover:shadow-xl text-sm sm:text-base inline-flex items-center gap-2"
+              className="px-6 py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-semibold rounded-full hover:shadow-[0_0_15px_rgba(46,125,50,0.35)] transition-all text-sm sm:text-base inline-flex items-center gap-2"
             >
               Meet the Residents
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/habitats"
-              className="px-6 py-3 bg-[#E8F5E9] border border-[#C8E6C9] text-[#1B5E20] font-semibold rounded-full hover:bg-[#DDF1DF] transition-colors text-sm sm:text-base inline-flex items-center gap-2"
+              className="px-6 py-3 bg-[#E8F5E9]/60 backdrop-blur-sm border border-[#A5D6A7]/30 text-[#1E4D2B] font-semibold rounded-full hover:bg-[#E8F5E9]/80 transition-colors text-sm sm:text-base inline-flex items-center gap-2"
             >
               Explore Habitat Zones
               <MapPin className="w-4 h-4" />
@@ -95,7 +163,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section className="py-20 bg-[#E8F5E9]">
+      <section className="py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -104,10 +172,10 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <span className="inline-block px-3 py-1 bg-[#4CAF50] text-white text-sm font-medium rounded-full mb-4">
+              <span className="inline-block px-3 py-1 bg-[#2E7D32]/10 text-[#2E7D32] border border-[#2E7D32]/25 text-sm font-semibold rounded-full mb-4">
                 About Us
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1B5E20] mb-5 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#1E4D2B] mb-5 leading-tight">
                 A Living Sanctuary Built Around Rescue, Recovery and Long-Term
                 Care
               </h2>
@@ -124,7 +192,7 @@ export default function Home() {
               </p>
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-[#1B5E20] text-white rounded-full font-semibold hover:bg-[#2E7D32] transition-colors"
+                className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-full font-semibold hover:shadow-[0_0_15px_rgba(46,125,50,0.3)] transition-all"
               >
                 View Dashboard →
               </Link>
@@ -165,15 +233,15 @@ export default function Home() {
                   <motion.div
                     key={i}
                     whileHover={{ scale: 1.03 }}
-                    className="bg-white rounded-2xl p-5 shadow-sm border border-[#C8E6C9]"
+                    className="bg-white/50 backdrop-blur-md rounded-[2rem] p-6 shadow-lg border border-white/50"
                   >
-                    <div className="inline-flex items-center justify-center rounded-3xl bg-[#E8F5E9] p-3 text-[#1B5E20] mb-3">
+                    <div className="inline-flex items-center justify-center rounded-3xl bg-[#E8F5E9]/50 backdrop-blur-sm p-3 text-[#2E7D32] mb-3">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h4 className="font-bold text-[#1B5E20] text-sm mb-1">
+                    <h4 className="font-bold text-[#1E4D2B] text-sm mb-1">
                       {item.title}
                     </h4>
-                    <p className="text-gray-500 text-xs">{item.desc}</p>
+                    <p className="text-gray-600 text-xs">{item.desc}</p>
                   </motion.div>
                 );
               })}
@@ -183,36 +251,38 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-[#1B5E20]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
-          >
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.15 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <stat.icon className="mx-auto text-white w-10 h-10 mb-4" />
-                <p className="text-3xl font-bold text-white mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-[#A5D6A7] text-sm">{stat.label}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-white/50 backdrop-blur-md border border-white/50 rounded-[2.5rem] p-8 sm:p-12 shadow-xl">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            >
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.15 }}
+                  viewport={{ once: true }}
+                  className="text-center"
+                >
+                  <stat.icon className="mx-auto text-[#2E7D32] w-10 h-10 mb-4" />
+                  <p className="text-3xl font-bold text-[#1E4D2B] mb-1">
+                    {stat.value}
+                  </p>
+                  <p className="text-[#5D4037] text-sm font-medium">{stat.label}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Wildlife Gallery */}
-      <section className="py-20 bg-white">
+      <section className="py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -220,10 +290,10 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <span className="inline-block px-3 py-1 bg-[#E8F5E9] text-[#2E7D32] text-sm font-medium rounded-full mb-4">
+            <span className="inline-block px-3 py-1 bg-[#2E7D32]/10 text-[#2E7D32] border border-[#2E7D32]/25 text-sm font-semibold rounded-full mb-4">
               Wildlife Gallery
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#1B5E20]">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E4D2B]">
               Meet Our Residents
             </h2>
             <p className="text-gray-500 mt-3 max-w-xl mx-auto">
@@ -240,34 +310,12 @@ export default function Home() {
                 habitat: animal.habitat,
               });
               return (
-                <motion.div
+                <GalleryCard
                   key={i}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.08 }}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  viewport={{ once: true }}
-                  className="overflow-hidden rounded-[2rem] border border-[#D6EAD8] bg-white shadow-lg"
-                >
-                  <div className="h-56 overflow-hidden">
-                    <img
-                      src={cover}
-                      alt={animal.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5 text-left">
-                    <p className="text-lg font-semibold text-[#163D19] mb-1">
-                      {animal.name}
-                    </p>
-                    <p className="text-sm text-gray-500 mb-2">
-                      {animal.species}
-                    </p>
-                    <p className="text-xs uppercase tracking-[0.3em] text-[#4CAF50]">
-                      {animal.habitat}
-                    </p>
-                  </div>
-                </motion.div>
+                  animal={animal}
+                  cover={cover}
+                  index={i}
+                />
               );
             })}
           </div>
@@ -275,7 +323,7 @@ export default function Home() {
           <div className="text-center mt-10">
             <Link
               to="/animals"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-[#1B5E20] text-white rounded-full font-semibold hover:bg-[#2E7D32] transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-full font-semibold hover:shadow-[0_0_15px_rgba(46,125,50,0.3)] transition-all shadow-lg"
             >
               View All Animals →
             </Link>

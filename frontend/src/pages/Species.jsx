@@ -100,26 +100,25 @@ export default function Species() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-br from-[#2E7D32] to-[#4CAF50] pt-24 pb-12 px-4">
-        <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Soft Glassmorphic Header */}
+        <div className="bg-white/40 backdrop-blur-md border border-white/40 rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl font-bold text-white mb-2"
+            className="text-3xl font-bold text-[#1B5E20] mb-2"
           >
             Species Database
           </motion.h1>
-          <p className="text-white/80">
+          <p className="text-[#5D4037] text-sm">
             Explore all protected species in our sanctuary
           </p>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {apiError && (
-          <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
-            Backend unavailable — start Django server to see live data.
+          <div className="mb-6 px-4 py-3 bg-yellow-50/50 backdrop-blur-sm border border-yellow-200/50 rounded-xl text-yellow-700 text-sm">
+            Backend unavailable — start Node server to see live data.
           </div>
         )}
 
@@ -145,7 +144,7 @@ export default function Species() {
             animate={{ opacity: 1, height: "auto" }}
             className="mb-8 overflow-hidden"
           >
-            <div className="bg-white rounded-2xl p-6 shadow-md border border-[#E8F5E9]">
+            <div className="bg-white/40 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white/40">
               <h3 className="text-lg font-bold text-[#1B5E20] mb-5">
                 Add New Species
               </h3>
@@ -232,10 +231,10 @@ export default function Species() {
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setCategory(cat)}
                   className={
-                    "px-3 py-1.5 rounded-full text-sm font-medium transition-colors " +
+                    "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 backdrop-blur-sm " +
                     (category === cat
-                      ? "bg-[#1B5E20] text-white"
-                      : "bg-white text-gray-600 border border-gray-200 hover:border-[#4CAF50]")
+                      ? "bg-[#1B5E20] text-white border border-[#1B5E20]/20 shadow-sm"
+                      : "bg-white/40 text-gray-600 border border-white/50 hover:bg-[#1B5E20]/5 hover:text-[#1B5E20]")
                   }
                 >
                   {cat}
@@ -254,10 +253,10 @@ export default function Species() {
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setLevel(lvl)}
                   className={
-                    "px-3 py-1.5 rounded-full text-sm font-medium transition-colors " +
+                    "px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 backdrop-blur-sm " +
                     (level === lvl
-                      ? "bg-[#6D4C41] text-white"
-                      : "bg-white text-gray-600 border border-gray-200 hover:border-[#6D4C41]")
+                      ? "bg-[#6D4C41] text-white border border-[#6D4C41]/20 shadow-sm"
+                      : "bg-white/40 text-gray-600 border border-white/50 hover:bg-[#6D4C41]/5 hover:text-[#6D4C41]")
                   }
                 >
                   {lvl}

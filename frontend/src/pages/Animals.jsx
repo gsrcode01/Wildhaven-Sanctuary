@@ -225,27 +225,25 @@ export default function Animals() {
     );
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-[#1B5E20] to-[#2E7D32] pt-24 pb-12 px-4">
-        <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Soft Glassmorphic Header */}
+        <div className="bg-white/40 backdrop-blur-md border border-white/40 rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl font-bold text-white mb-2"
+            className="text-3xl font-bold text-[#1B5E20] mb-2"
           >
             Animal Management
           </motion.h1>
-          <p className="text-[#A5D6A7]">
+          <p className="text-[#5D4037] text-sm">
             Track and manage all sanctuary animals
           </p>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {apiError && (
-          <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
-            Backend unavailable — start Django server to see live data.
+          <div className="mb-6 px-4 py-3 bg-yellow-50/50 backdrop-blur-sm border border-yellow-200/50 rounded-xl text-yellow-700 text-sm">
+            Backend unavailable — start Node server to see live data.
           </div>
         )}
 
@@ -258,7 +256,7 @@ export default function Animals() {
               placeholder="Search by name, species, or habitat..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4CAF50] focus:border-transparent text-sm"
+              className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/30 bg-white/50 backdrop-blur-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#4CAF50] focus:border-transparent text-sm"
             />
           </div>
           <motion.button
@@ -285,7 +283,7 @@ export default function Animals() {
               exit={{ opacity: 0, height: 0 }}
               className="mb-8 overflow-hidden"
             >
-              <div className="bg-white rounded-2xl p-6 shadow-md border border-[#E8F5E9]">
+              <div className="bg-white/40 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white/40">
                 <h3 className="text-lg font-bold text-[#1B5E20] mb-5">
                   Add New Animal
                 </h3>

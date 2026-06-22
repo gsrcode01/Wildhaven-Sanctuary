@@ -123,7 +123,7 @@ export default function Slider() {
         .wildlife-swiper .swiper-button-next,
         .wildlife-swiper .swiper-button-prev {
           color: white;
-          background: rgba(27, 94, 32, 0.6);
+          background: rgba(46, 125, 50, 0.6);
           width: 44px;
           height: 44px;
           border-radius: 50%;
@@ -134,12 +134,15 @@ export default function Slider() {
           font-size: 16px;
           font-weight: bold;
         }
+        .wildlife-swiper .swiper-pagination {
+          bottom: 64px !important;
+        }
         .wildlife-swiper .swiper-pagination-bullet {
           background: white;
-          opacity: 0.6;
+          opacity: 0.65;
         }
         .wildlife-swiper .swiper-pagination-bullet-active {
-          background: #4CAF50;
+          background: #2E7D32;
           opacity: 1;
           transform: scale(1.3);
         }

@@ -1,8 +1,11 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+node_modules/
+npm-debug.log
 *.sqlite3
-env_sanctuary/
 .git/
 .gitignore
+__pycache__/
+*.pyc
+env_sanctuary/
+venv/
+.venv/
+.venv_win/

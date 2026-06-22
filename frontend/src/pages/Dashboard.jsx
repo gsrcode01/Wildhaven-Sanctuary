@@ -13,7 +13,7 @@ import {
 
 function BarChart({ data, title }) {
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+    <div className="bg-white/50 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white/40">
       <h3 className="font-bold text-gray-800 mb-5">{title}</h3>
       <div className="space-y-4">
         {data.map((item, i) => (
@@ -147,27 +147,25 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-br from-[#1B5E20] to-[#33691E] pt-24 pb-12 px-4">
-        <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Soft Glassmorphic Header */}
+        <div className="bg-white/40 backdrop-blur-md border border-white/40 rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl font-bold text-white mb-2"
+            className="text-3xl font-bold text-[#1B5E20] mb-2"
           >
             Dashboard
           </motion.h1>
-          <p className="text-[#A5D6A7]">
+          <p className="text-[#5D4037] text-sm">
             Wildlife Sanctuary — Live statistics and operations
           </p>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {apiError && (
-          <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
-            Backend unavailable — showing zeros. Start Django server to see live
-            stats.
+          <div className="mb-6 px-4 py-3 bg-yellow-50/50 backdrop-blur-sm border border-yellow-200/50 rounded-xl text-yellow-700 text-sm">
+            Backend unavailable — showing zeros. Start Node server to see live stats.
           </div>
         )}
 
@@ -193,29 +191,29 @@ export default function Dashboard() {
                 : [{ label: "No data", count: 0, percent: 0, color: "#ccc" }]
             }
           />
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div className="bg-white/50 backdrop-blur-md rounded-2xl p-6 shadow-md border border-white/40">
             <h3 className="font-bold text-gray-800 mb-5">Sanctuary Overview</h3>
             <div className="grid grid-cols-2 gap-4">
               {[
                 {
                   label: "Habitats",
                   value: stats.habitats,
-                  color: "bg-green-50 text-green-700",
+                  color: "bg-green-50/50 text-green-700 border border-green-100/35",
                 },
                 {
                   label: "Visitors",
                   value: stats.visitors,
-                  color: "bg-purple-50 text-purple-700",
+                  color: "bg-purple-50/50 text-purple-700 border border-purple-100/35",
                 },
                 {
                   label: "Species",
                   value: stats.species,
-                  color: "bg-teal-50 text-teal-700",
+                  color: "bg-teal-50/50 text-teal-700 border border-teal-100/35",
                 },
                 {
                   label: "Animals",
                   value: stats.animals,
-                  color: "bg-amber-50 text-amber-700",
+                  color: "bg-amber-50/50 text-amber-700 border border-amber-100/35",
                 },
               ].map((item, i) => (
                 <motion.div

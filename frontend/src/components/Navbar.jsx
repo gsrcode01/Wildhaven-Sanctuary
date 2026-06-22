@@ -29,8 +29,8 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#1B5E20]/95 backdrop-blur-md shadow-lg" : "bg-[#1B5E20]"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-[#2E7D32]/20 shadow-md ${
+        scrolled ? "bg-[#1E4D2B]/95 backdrop-blur-md" : "bg-[#1E4D2B]/90 backdrop-blur-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,13 +40,13 @@ export default function Navbar() {
             <img
               src="/logo.png"
               alt="Wildlife Sanctuary Stag Logo"
-              className="w-11 h-11 rounded-2xl border border-white/20 object-cover shadow-md group-hover:scale-105 transition-transform duration-300"
+              className="w-11 h-11 rounded-2xl border border-white/20 object-cover shadow-sm group-hover:scale-105 transition-transform duration-300"
             />
             <div>
-              <span className="text-white font-bold text-lg leading-tight block">
+              <span className="text-white font-bold text-base leading-tight block">
                 Wildlife Sanctuary
               </span>
-              <span className="text-[#A5D6A7] text-xs font-light tracking-wider">
+              <span className="text-[#C8E6C9] text-xs font-light tracking-wider block">
                 Database Management
               </span>
             </div>
@@ -62,8 +62,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-[#4CAF50] text-white"
-                      : "text-[#C8E6C9] hover:bg-[#4CAF50]/30 hover:text-white"
+                      ? "bg-[#4CAF50] text-white font-semibold shadow-sm"
+                      : "text-[#C8E6C9] hover:bg-white/10 hover:text-white"
                   }`
                 }
               >
@@ -74,7 +74,7 @@ export default function Navbar() {
 
           {/* Hamburger */}
           <button
-            className="lg:hidden text-white p-2 rounded-lg hover:bg-[#4CAF50]/30 transition-colors"
+            className="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -91,7 +91,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden bg-[#1A3A1C] overflow-hidden"
+            className="lg:hidden bg-[#1E4D2B]/95 backdrop-blur-md border-t border-[#2E7D32]/20 overflow-hidden shadow-inner"
           >
             <div className="px-4 py-3 space-y-1">
               {navLinks.map((link, i) => (
@@ -108,8 +108,8 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `block px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                         isActive
-                          ? "bg-[#4CAF50] text-white"
-                          : "text-[#C8E6C9] hover:bg-[#4CAF50]/20 hover:text-white"
+                          ? "bg-[#4CAF50] text-white font-semibold"
+                          : "text-[#C8E6C9] hover:bg-white/10 hover:text-white"
                       }`
                     }
                   >

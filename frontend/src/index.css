@@ -21,8 +21,9 @@
 
   body {
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    background-color: #f9fafb;
+    background: linear-gradient(135deg, #f3faf5 0%, #fdf9f4 50%, #f4f9fc 100%);
     color: #1a1a1a;
+    min-height: 100vh;
   }
 }
 

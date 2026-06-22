@@ -1,17 +1,12 @@
-FROM python:3.12-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+FROM node:20-slim
 
 WORKDIR /app
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends default-libmysqlclient-dev build-essential \
-    && rm -rf /var/lib/apt/lists/*
+# Copy package info and install dependencies
+COPY package.json ./
+RUN npm install --only=production
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
+# Copy application source
 COPY . .
 
 RUN mkdir -p /app/data

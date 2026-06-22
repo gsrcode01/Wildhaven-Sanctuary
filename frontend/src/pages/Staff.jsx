@@ -71,38 +71,37 @@ export default function Staff() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-br from-[#6D4C41] to-[#8D6E63] pt-24 pb-12 px-4">
-        <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Soft Glassmorphic Header */}
+        <div className="bg-white/40 backdrop-blur-md border border-white/50 rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl font-bold text-white mb-2"
+            className="text-3xl font-bold text-[#1E4D2B] mb-2"
           >
             Staff Management
           </motion.h1>
-          <p className="text-white/80">
+          <p className="text-[#5D4037] text-sm">
             Our dedicated team of wildlife professionals
           </p>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {apiError && (
           <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
-            Backend unavailable — start Django server to see live data.
+            Backend unavailable — start Node server to see live data.
           </div>
         )}
 
         <div className="flex justify-between items-center mb-6">
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-600 text-sm font-medium">
             {staff.length} staff member{staff.length !== 1 ? "s" : ""}
           </p>
           <motion.button
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => setShowForm(!showForm)}
-            className="px-4 py-2 bg-[#1B5E20] text-white rounded-xl text-sm font-semibold hover:bg-[#2E7D32] transition-colors inline-flex items-center gap-2"
+            className="px-5 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-xl text-sm font-semibold hover:shadow-[0_0_15px_rgba(46,125,50,0.3)] transition-all shadow-md inline-flex items-center gap-2"
           >
             {showForm ? (
               <X className="w-4 h-4" />
@@ -121,8 +120,8 @@ export default function Staff() {
               exit={{ opacity: 0, height: 0 }}
               className="mb-8 overflow-hidden"
             >
-              <div className="bg-white rounded-2xl p-6 shadow-md border border-[#E8F5E9]">
-                <h3 className="text-lg font-bold text-[#1B5E20] mb-5">
+              <div className="bg-white/40 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white/40">
+                <h3 className="text-lg font-bold text-[#1E4D2B] mb-5">
                   Add New Staff Member
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -196,7 +195,7 @@ export default function Staff() {
                     whileTap={{ scale: 0.96 }}
                     onClick={handleSubmit}
                     disabled={saving}
-                    className="px-6 py-2.5 bg-[#1B5E20] text-white rounded-xl font-semibold text-sm hover:bg-[#2E7D32] transition-colors disabled:opacity-60"
+                    className="px-6 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-xl font-semibold text-sm hover:shadow-[0_0_15px_rgba(46,125,50,0.3)] transition-all disabled:opacity-60 shadow-md"
                   >
                     {saving ? "Saving..." : "Save Staff"}
                   </motion.button>
@@ -218,9 +217,12 @@ export default function Staff() {
                 key={member.Staff_ID}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, boxShadow: "0 12px 30px rgba(0,0,0,0.1)" }}
+                whileHover={{
+                  y: -6,
+                  boxShadow: "0 25px 50px rgba(46,125,50,0.12)",
+                }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 text-center"
+                className="bg-white/60 backdrop-blur-md rounded-[2rem] overflow-hidden shadow-lg border border-white/50 text-center"
               >
                 <div className="h-40 overflow-hidden">
                   <img
@@ -233,20 +235,20 @@ export default function Staff() {
                   <div className="text-2xl mb-1 flex justify-center text-gray-400">
                     <User className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-sm text-gray-800 mb-1">
+                  <h3 className="font-bold text-[#1E4D2B] mb-1">
                     {member.Staff_Name}
                   </h3>
                   <span
                     className={
-                      "px-2 py-0.5 rounded-full text-xs font-medium " +
+                      "px-2 py-0.5 rounded-full text-xs font-semibold " +
                       (roleColors[member.Role] || "bg-gray-100 text-gray-600")
                     }
                   >
                     {member.Role}
                   </span>
-                  <div className="flex justify-between text-xs text-gray-500 border-t border-gray-100 pt-3 mt-3">
+                  <div className="flex justify-between text-xs text-gray-600 border-t border-white/40 pt-3 mt-3">
                     <span>Shift: {member.Shift_Timing}</span>
-                    <span className="text-[#1B5E20] font-mono text-xs">
+                    <span className="text-[#2E7D32] font-mono text-xs font-semibold">
                       {member.Contact_Number}
                     </span>
                   </div>
@@ -257,7 +259,7 @@ export default function Staff() {
         )}
         {!loading && staff.length === 0 && (
           <div className="text-center py-16">
-            <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F5E9] text-[#1B5E20] shadow-sm">
+            <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F5E9]/50 backdrop-blur-sm text-[#1B5E20] shadow-sm">
               <User className="w-8 h-8" />
             </div>
             <p className="text-gray-500">No staff members in database yet.</p>

@@ -74,24 +74,23 @@ export default function MedicalRecords() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-br from-[#B71C1C] to-[#C62828] pt-24 pb-12 px-4">
-        <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Soft Glassmorphic Header */}
+        <div className="bg-white/40 backdrop-blur-md border border-white/50 rounded-3xl p-6 sm:p-8 mb-8 shadow-sm">
           <motion.h1
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-4xl font-bold text-white mb-2"
+            className="text-3xl font-bold text-[#1E4D2B] mb-2"
           >
             Medical Records
           </motion.h1>
-          <p className="text-white/80">Animal treatment and health tracking</p>
+          <p className="text-[#5D4037] text-sm">Animal treatment and health tracking</p>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {apiError && (
           <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-200 rounded-xl text-yellow-700 text-sm">
-            Backend unavailable — start Django server to see live data.
+            Backend unavailable — start Node server to see live data.
           </div>
         )}
 
@@ -124,13 +123,13 @@ export default function MedicalRecords() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center"
+                className="bg-white/50 backdrop-blur-md rounded-[2rem] p-6 shadow-lg border border-white/50 text-center"
               >
-                <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#B71C1C]">
+                <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100/50 backdrop-blur-sm text-red-700">
                   <Icon className="w-6 h-6" />
                 </div>
-                <p className="text-2xl font-bold text-[#1B5E20]">{s.value}</p>
-                <p className="text-xs text-gray-500">{s.label}</p>
+                <p className="text-2xl font-bold text-red-900">{s.value}</p>
+                <p className="text-xs text-gray-600 font-medium">{s.label}</p>
               </motion.div>
             );
           })}
@@ -142,7 +141,7 @@ export default function MedicalRecords() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => setShowForm(!showForm)}
-            className="px-4 py-2 bg-[#1B5E20] text-white rounded-xl text-sm font-semibold hover:bg-[#2E7D32] transition-colors inline-flex items-center gap-2"
+            className="px-5 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-xl text-sm font-semibold hover:shadow-[0_0_15px_rgba(46,125,50,0.3)] transition-all inline-flex items-center gap-2 shadow-md"
           >
             {showForm ? (
               <X className="w-4 h-4" />
@@ -161,8 +160,8 @@ export default function MedicalRecords() {
               exit={{ opacity: 0, height: 0 }}
               className="mb-8 overflow-hidden"
             >
-              <div className="bg-white rounded-2xl p-6 shadow-md border border-[#E8F5E9]">
-                <h3 className="text-lg font-bold text-[#1B5E20] mb-5">
+              <div className="bg-white/40 backdrop-blur-md rounded-2xl p-6 shadow-sm border border-white/40">
+                <h3 className="text-lg font-bold text-[#1E4D2B] mb-5">
                   Add Medical Record
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -237,7 +236,7 @@ export default function MedicalRecords() {
                     whileTap={{ scale: 0.96 }}
                     onClick={handleSubmit}
                     disabled={saving}
-                    className="px-6 py-2.5 bg-[#B71C1C] text-white rounded-xl font-semibold text-sm hover:bg-[#C62828] transition-colors disabled:opacity-60"
+                    className="px-6 py-2.5 bg-gradient-to-r from-[#EF5350] to-[#E53935] text-white rounded-xl font-semibold text-sm hover:shadow-[0_0_15px_rgba(229,57,53,0.35)] transition-all disabled:opacity-60 shadow-md"
                   >
                     {saving ? "Saving..." : "Save Record"}
                   </motion.button>
@@ -253,10 +252,10 @@ export default function MedicalRecords() {
           </div>
         )}
         {!loading && (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white/45 backdrop-blur-md rounded-3xl shadow-lg border border-white/50 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-red-50">
+                <thead className="bg-red-100/35 border-b border-white/30">
                   <tr>
                     {[
                       "Animal",
@@ -267,33 +266,33 @@ export default function MedicalRecords() {
                     ].map((h) => (
                       <th
                         key={h}
-                        className="text-left px-5 py-3 text-xs font-semibold text-red-900 uppercase tracking-wider"
+                        className="text-left px-5 py-3 text-xs font-bold text-red-950 uppercase tracking-wider"
                       >
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-white/20">
                   {records.map((r, i) => (
                     <motion.tr
                       key={r.Record_ID}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.04 }}
-                      className="hover:bg-gray-50 transition-colors"
+                      className="hover:bg-white/30 transition-colors"
                     >
-                      <td className="px-5 py-4 font-medium text-gray-800">
+                      <td className="px-5 py-4 font-semibold text-[#1E4D2B]">
                         {r.Animal_detail?.Animal_Name ?? "#" + r.Animal}
                       </td>
                       <td className="px-5 py-4 text-gray-700">{r.Disease}</td>
-                      <td className="px-5 py-4 text-gray-600 text-sm max-w-xs truncate">
+                      <td className="px-5 py-4 text-gray-700 text-sm max-w-xs truncate">
                         {r.Treatment}
                       </td>
-                      <td className="px-5 py-4 text-gray-600 text-sm">
+                      <td className="px-5 py-4 text-gray-700 text-sm">
                         {r.Treatment_Date}
                       </td>
-                      <td className="px-5 py-4 text-gray-600 text-sm">
+                      <td className="px-5 py-4 text-gray-700 text-sm">
                         {r.Veterinarian_Name}
                       </td>
                     </motion.tr>
@@ -303,7 +302,7 @@ export default function MedicalRecords() {
             </div>
             {records.length === 0 && (
               <div className="text-center py-12">
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-slate-100 text-slate-800 font-semibold mb-3 shadow-sm">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-slate-100/50 text-slate-800 font-semibold mb-3 shadow-sm">
                   MR
                 </span>
                 <p className="text-gray-500">No medical records yet.</p>

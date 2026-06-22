@@ -54,9 +54,16 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen">
+      <div className="min-h-screen relative overflow-x-hidden">
+        {/* Soft floating background spots for premium glassmorphism effect */}
+        <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#A5D6A7]/20 blur-[130px] pointer-events-none z-[-1]" />
+        <div className="fixed bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#D7CCC8]/25 blur-[140px] pointer-events-none z-[-1]" />
+        <div className="fixed top-[40%] right-[10%] w-[40%] h-[40%] rounded-full bg-[#B2EBF2]/20 blur-[120px] pointer-events-none z-[-1]" />
+        
         <Navbar />
-        <AnimatedRoutes />
+        <div className="pt-16 pb-12">
+          <AnimatedRoutes />
+        </div>
       </div>
     </Router>
   )

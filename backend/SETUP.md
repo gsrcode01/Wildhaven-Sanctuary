@@ -1,113 +1,87 @@
-# Wildlife Sanctuary DBMS — Backend Setup Guide
+# Wildlife Sanctuary DBMS — Backend Setup Guide (Node.js & Express)
 
 ## Project Structure
 
 ```
-sanctuary_backend/
-├── manage.py
-├── requirements.txt
-├── sanctuary_backend/          # Django project config
-│   ├── __init__.py             # PyMySQL bootstrap
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── animals/                    # Animal CRUD + search/filter
-├── species/                    # Species management
-├── habitats/                   # Habitat management
-├── staff/                      # Staff management
-├── visitors/                   # Visitor management
-└── medical_records/            # Medical records with date validation
+backend/
+├── server.js              # Main server entrypoint
+├── package.json           # npm scripts and dependencies
+├── models/                # Sequelize database models & connection index
+│   ├── index.js           # Connection helper (MySQL / SQLite)
+│   ├── Animal.js
+│   ├── Habitat.js
+│   ├── Species.js
+│   ├── Staff.js
+│   ├── Visitor.js
+│   └── MedicalRecord.js
+├── routes/                # Express API routes
+│   ├── animals.js
+│   ├── habitats.js
+│   ├── species.js
+│   ├── staff.js
+│   ├── visitors.js
+│   └── medicalRecords.js
+└── scripts/
+    └── populate_db.js     # Database seeder script
 ```
 
 ---
 
 ## 1. Prerequisites
 
-- Python 3.10+ (project tested on 3.14)
-- MySQL 8.x running locally
-- MySQL root access (or a dedicated DB user)
+- Node.js 18+
+- (Optional) MySQL 8.x running locally if database dialect is changed to MySQL
 
 ---
 
-## 2. Create the MySQL Database
+## 2. Configuration & Installation
 
-Open the MySQL shell and run:
-
-```sql
-CREATE DATABASE wildlife_sanctuary CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-If you use a password for root, note it for Step 4.
-
----
-
-## 3. Create and Activate a Virtual Environment
+Go to the backend directory and install the packages:
 
 ```bash
-cd sanctuary_backend
-python3 -m venv env_sanctuary
-source env_sanctuary/bin/activate        # macOS / Linux
-# env_sanctuary\Scripts\activate         # Windows
+cd backend
+npm install
 ```
+
+### Database configuration:
+By default, the backend connects to the SQLite database (`backend/db.sqlite3`).
+
+To use MySQL:
+Set the following environment variables:
+- `USE_MYSQL=true`
+- `DB_NAME=wildlife_sanctuary`
+- `DB_USER=root`
+- `DB_PASSWORD=your_password`
+- `DB_HOST=127.0.0.1`
+- `DB_PORT=3306`
 
 ---
 
-## 4. Install Dependencies
+## 3. Seed / Populate Database
+
+To populate/seed the database with sample data (this wipes the existing tables and populates them fresh):
 
 ```bash
-pip install -r requirements.txt
+npm run db:populate
 ```
 
 ---
 
-## 5. Configure Database Password
+## 4. Start the Development Server
 
-Open `sanctuary_backend/settings.py` and update the `DATABASES` block:
-
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'wildlife_sanctuary',
-        'USER': 'root',
-        'PASSWORD': 'YOUR_MYSQL_PASSWORD',   # <-- set this
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-        ...
-    }
-}
-```
-
----
-
-## 6. Run Migrations
+To run the server in development mode with hot-reloading:
 
 ```bash
-python manage.py makemigrations species habitats animals staff visitors medical_records
-python manage.py migrate
+npm run dev
 ```
 
----
-
-## 7. Create a Superuser (Admin Panel)
+Or start the server normally:
 
 ```bash
-python manage.py createsuperuser
-```
-
-Follow the prompts for username, email, and password.
-
----
-
-## 8. Start the Development Server
-
-```bash
-python manage.py runserver
+npm start
 ```
 
 The API will be available at: **http://127.0.0.1:8000**
-
-The Admin Panel will be available at: **http://127.0.0.1:8000/admin**
 
 ---
 
@@ -150,10 +124,3 @@ GET /api/medical-records/?search=Malaria
 | `Contact_Number` | 10–15 digits, optional leading `+` |
 | `Treatment_Date` | Cannot be in the future            |
 | `Permit_Number`  | Must be unique per visitor         |
-
----
-
-## CORS
-
-The React frontend at `http://localhost:5173` is already allowed in `settings.py`.
-To allow additional origins, edit `CORS_ALLOWED_ORIGINS` in `settings.py`.
