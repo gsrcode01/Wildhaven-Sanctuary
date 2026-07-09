@@ -39,9 +39,12 @@ dist/
 dist-ssr/
 build/
 .cache/
+.vite/
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+*.mp4
+
 
 # Frontend build directories
 frontend/dist/
